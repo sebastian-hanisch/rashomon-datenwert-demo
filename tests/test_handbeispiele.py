@@ -161,7 +161,10 @@ def test_teil3_wichtigkeit_der_zwilling_wechselt_von_unwichtig_zu_fast_gleich_wi
     i1, i2 = imp(("a", "c")), imp(("b", "c"))
     assert i1.tolist() == pytest.approx([1, 0, 1], abs=1e-12) and i2.tolist() == pytest.approx([0, 100 / 101, 1], abs=1e-12)
     assert i1[0] + i1[1] == pytest.approx(1) and i2[0] + i2[1] == pytest.approx(100 / 101)                  # die Gruppe stimmt (1 gegen 100/101), der Einzelwert nicht
-    assert RK.spearman(i1, i2) == pytest.approx(0.0, abs=1e-12) and spearmanr(i1, i2)[0] == pytest.approx(0.0, abs=1e-12)
+    # Die Wichtigkeiten (1, 0, 1) sind in exakter Rechnung ein Gleichstand; np.mean liefert sie je Plattform mit einem Unterschied im letzten Bit (auf GitHub 1 gegen 1 - 1e-16,
+    # die Rangkorrelation sprang dort von 0 auf -0,5, CI 2026-11-20). Der Rangvergleich gilt darum für auf 12 Stellen gerundete Werte.
+    r1, r2 = np.round(i1, 12), np.round(i2, 12)
+    assert RK.spearman(r1, r2) == pytest.approx(0.0, abs=1e-12) and spearmanr(r1, r2)[0] == pytest.approx(0.0, abs=1e-12)
 
 
 # ------------------------------------------------------------------------------------------------------------------ Teil 4: Varianzanteil der Klasse und Mengenvergleich
