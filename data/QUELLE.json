@@ -1,0 +1,10 @@
+{
+  "stand": "2026-11-19",
+  "erzeugt_von": "tools/rsd_make_rashomon.py (--rechnen, --zusammen); tools/rsd_make_datenwert.py --write",
+  "umgebung": "Windows, Python 3.14, numpy 2.5, scipy 1.18, scikit-learn 1.9, OMP_NUM_THREADS=1",
+  "vehikel": "erfundener Verweilzeit-Generator (rsd_generator.py, Kopie aus verweilzeit-demo); keine reale Datenquelle",
+  "dateien": {
+    "rsd_rashomon.npz": "R (18 Historien, 60 Modelle, 17): Klasse (0 Boosting, 1 Wald, 2 Netz, 3 linear), MSE gegen y auf 3000 Testzeilen, MSE gegen mu, MSE gegen y auf 300 Validierungszeilen, Shapley-Wichtigkeit (6), Permutationswichtigkeit (6), Position im Gitter; wahrheit (18, 6): Wahrheit je Funktional je Historie (Hintergrund 25 Trainingszeilen, 30 Zeilen); ds: Historie-Nummern 3 bis 20 (Daten-Zufalls-Seeds 103 bis 120, n = 1000; Testzeilen 8000 + ds, Validierung 7000 + ds, Wichtigkeitszeilen 9000 + ds)",
+    "rsd_datenwert.json": "a: 150 Trainingsmengen (Seeds 0 bis 149, 8 Punkte, Prüfmengen A und B 100000 + 2 sd und 100001 + 2 sd, genestet aus 1000 Zeilen), 6 Modelle, m = 10, 100, 1000; b: 600 Trainingsmengen (Seeds 5000 + sd; Verfälschung +2,0 und +1,0, Punkt aus Seed 777000 + sd, Prüfmengen 600000 + 2 sd, Referenz 650001); c: N = 12 (60 Mengen) und N = 30 (30 Mengen, Seeds 300 + sd), Schätzer mit SplitMix64"
+  }
+}
