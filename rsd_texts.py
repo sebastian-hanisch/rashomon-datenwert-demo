@@ -34,7 +34,7 @@ TAB_SATZ = "Gemessen für dieses Vehikel, 8 bis 30 Trainingspunkte und diese Mod
 REIHENFOLGE_ZEILE = (
     "Einordnung statt Experiment (Messung der Planung, in dieser Demo **nicht nachgerechnet**; Quelle arXiv 2603.22346, nur Zusammenfassung gelesen, unbegutachtet; das Abstract nennt diese Zahlen nicht, ihre Herkunft ist nicht belegt): "
     "Bei einem Zwilling, der eine exakte Kopie des Vorlaufs ist, kreuzt der Anteil des Zwillings die 0,5-Marke, wenn man die Spalte vorn statt hinten setzt, bei Boosting in 44 % der 32 Modelle; die Mittelung "
-    "über vier Modell-Zufalls-Seeds senkt die Streuung über Historien von 0,12 auf 0,03. Bei einem verrauschten Zwilling ändert die Reihenfolge bei Boosting ohne Teilziehung nichts (0,02) und die Mittelung nichts "
+    "über vier Modell-Zufalls-Seeds senkt die Streuung über Historien von 0,12 auf 0,03. Bei einem verrauschten Zwilling ändert die Reihenfolge bei Boosting ohne Subsampling nichts (0,02) und die Mittelung nichts "
     "(0,13 gegen 0,14). Die Aufteilung auf Zwillinge selbst gehört nicht in diese Demo."
 )
 
@@ -43,7 +43,7 @@ FORMELN = r"""
 
 $$\mathcal R(\varepsilon) = \{ f \in \mathcal F : L(f) \le (1 + \varepsilon)\, L^* \}.$$
 
-Für zwei Mengen $T$ und $V$ ist der Überlapp $J = \lvert T \cap V \rvert / \lvert T \cup V \rvert$. Der Varianzanteil der Klasse an einer Größe $a$ (hier der Art-Anteil) ist $\eta^2 = SS_{\text{zwischen}} / SS_{\text{gesamt}}$ mit den Quadratsummen zwischen den Klassenmitteln und insgesamt.
+Für zwei Mengen $T$ und $V$ ist der Überlapp (Jaccard-Index) $J = \lvert T \cap V \rvert / \lvert T \cup V \rvert$. Der Varianzanteil der Klasse an einer Größe $a$ (hier der Art-Anteil) ist $\eta^2 = SS_{\text{zwischen}} / SS_{\text{gesamt}}$ mit den Quadratsummen zwischen den Klassenmitteln und insgesamt.
 
 **Wichtigkeit eines Modells.** Der Beitrag $\phi_j(x)$ ist der interventionale Shapley-Wert des Merkmals $j$ für die Zeile $x$ mit dem Hintergrund $B$ (25 Trainingszeilen), $d = 6$ Merkmale:
 
