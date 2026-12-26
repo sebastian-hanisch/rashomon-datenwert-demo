@@ -1,7 +1,6 @@
 # Gleich gut, andere Antwort? Rashomon-Menge und der Wert eines Trainingspunkts – Streamlit-Demo
 
-<!-- TODO nach dem Deploy: direkt hierher den Live-Link setzen (Leerzeile davor und danach):
-**[→ Demo live ausprobieren](https://sebastianhanisch-rashomon-datenwert-demo.streamlit.app/)** -->
+**[→ Demo live ausprobieren](https://sebastianhanisch-rashomon-datenwert-demo.streamlit.app/)**
 
 Demo der Reihe **Beitrag und Beleg** (Feld „Modelle verstehen“) in der „Konzepte“-Reihe für die Website „Sebastian Hanisch – Operations Research und Machine Learning“. Die Demo zur Verlässlichkeit eines Beitrags (`erklaerung-verlaesslichkeit-demo`) misst die Streuung einer Erklärung **bei einem festen Modellverfahren**: Neu-Training, Zufall des Erklärers, Zeilenmenge. Diese Demo hebt die Annahme darunter auf: **dass es dieses eine Modell gibt.** Viele Modelle sind auf den Daten gleich gut, und welches man bekommt, hängt an der Klasse, an den Einstellungen und an der Wahl der Prüfdaten. Dieselbe Frage auf der Datenachse stellt ein Abschnitt **Datenwert** (ohne Zusage für den Betrieb): welcher Trainingspunkt nützt? Das ist **maschinelles Lernen als eigenständiges Thema** (Erklärbarkeit und Datenbewertung), mit einer Brücke zur Optimierung: Der Datenwert ist ein Shapley-Wert, also die Aufteilung eines Spiels über Trainingspunkte, und das Leave-one-out der Trainingspunkte ist die Sensitivität einer Entscheidung auf eine Datenzeile.
 
@@ -13,7 +12,7 @@ Vehikel ist ein **erfundener** Generator für Container-Verweilzeiten (kopiert a
 
 ## Modell
 
-* **Rashomon-Menge** (Breiman 2001; Fisher, Rudin, Dominici 2019; Dong, Rudin 2020): die Modelle eines festen Gitters, deren Fehler höchstens um die relative **Toleranz ε** über dem des besten liegt; Fehler ist der MSE gegen y auf **3000 Testzeilen** oder, als Variante, auf **300 Validierungszeilen**. Die Toleranz ist relativ zum Fehler des besten Modells (10 % heißt: höchstens das 1,1-Fache); der Regler der App reicht von 2 bis 20 % in Schritten von 1 %, die Befunde und Tests nennen 5, 10 und 15 %. Zähleinheiten: **Modelle** (60 je Historie), **Historien** (Daten-Zufalls-Seeds 103 bis 120, n = 1000 Trainingszeilen, 18 Stück), **Paare von Modellen**, Trainingsmengen, Reihenfolgen.
+* **Rashomon-Menge** (nach Fisher, Rudin, Dominici 2019 und Dong, Rudin 2020, die auf Breimans Rashomon-Effekt verweisen): die Modelle eines festen Gitters, deren Fehler höchstens um die relative **Toleranz ε** über dem des besten liegt (relative Schwelle wie bei Dong und Rudin; Fisher u. a. setzen eine additive Schwelle an); Fehler ist der MSE gegen y auf **3000 Testzeilen** oder, als Variante, auf **300 Validierungszeilen**. Die Toleranz ist relativ zum Fehler des besten Modells (10 % heißt: höchstens das 1,1-Fache); der Regler der App reicht von 2 bis 20 % in Schritten von 1 %, die Befunde und Tests nennen 5, 10 und 15 %. Zähleinheiten: **Modelle** (60 je Historie), **Historien** (Daten-Zufalls-Seeds 103 bis 120, n = 1000 Trainingszeilen, 18 Stück), **Paare von Modellen**, Trainingsmengen, Reihenfolgen.
 * **Gitter** (hier eindeutig festgeschrieben, `tools/rsd_make_rashomon.py`): 24 Boosting (Bäume 100/300, Tiefe 2/3/5, Lernrate 0,05/0,1, Subsampling-Anteil 1,0/0,7), 18 Random Forest (100 Bäume, Merkmalsanteil 0,33/0,5/1, minimale Blattgröße 1/3/10, zwei Zufalls-Seeds), 12 kleine Netze (eine Schicht mit 8/16/32 Einheiten, L2-Regularisierungsstärke 1/3/10, dazu drei weitere Zufalls-Seeds der Standardeinstellung 16 Einheiten, Regularisierungsstärke 3; **auf R² gegen μ abgestimmt**, also bewusst das glatteste brauchbare Netz) und 6 lineare Ridge-Modelle (α 0,1/1/10, je ohne und mit dem Interaktionsterm Art × Vorlauf, einem zusätzlichen Merkmal aus dem Produkt der beiden; die Gitterpositionen 54 bis 56 haben ihn nicht, 57 bis 59 haben ihn).
 * **Wichtigkeit:** Shapley (interventional, Hintergrund 25 Trainingszeilen, exakt aus 64 Koalitionen, Mittel von |Beitrag| über 30 Zeilen) oder Permutationswichtigkeit (3 Wiederholungen). **Wahrheit je Funktional:** derselbe Beitrag für die bekannte Funktion μ mit demselben Hintergrund und denselben Zeilen je Historie; der **Art-Anteil** Art / (Art + Vorlauf) ist die Kennzahl (Rang 1 ist keine Kennzahl: Art und Vorlauf liegen in der Wahrheit nahe beieinander, und welches Merkmal bei einem Modell vorn steht, folgt der Klasse und dem Wichtigkeitsmaß, Zählung in den Befunden). Die exakte Rechnung für die Grundgesamtheit des Generators gibt 0,537 (Messung der Demo `erklaerung-verlaesslichkeit-demo`, hier nicht neu gerechnet).
 * **Zwei Maße, beide gezeigt:** Spearman-Rangkorrelation (mittlere Ränge bei Gleichstand; „nicht definiert“ bei konstanter Seite, gezählt, nicht als 0 gerechnet) und relativer L2-Abstand. **Beim Datenwert stimmen beide überein** (relativer L2 0,82 / 0,31 / 0,10 bei 10 / 100 / 1000 Prüfzeilen für 1 nächsten Nachbarn): anders als beim Erklärer-Zufall der Schwester-Demo ist das Betragsmaß hier kein Täuscher.
@@ -86,11 +85,11 @@ Dieselbe Tabelle wie in der App („🚧 Wo die Annahmen enden“):
 
 Ausführlicher:
 
-* Die Rashomon-Messung hat **eine** Gitterdefinition und 18 Historien; die Zahlen sind Spannen über Historien, nie Punktzahlen (das Minimum der Rangkorrelation über alle Paare sinkt mit mehr Historien, aber nur bei ε = 10 %: 0,49 bei den ersten neun Historien, 0,31 bei allen 18; bei 5 % bleibt es 0,60, bei 15 % sinkt es von 0,49 auf 0,20; die Zahlen stammen aus der Planung und sind hier bei 5, 10 und 15 % nachgerechnet, `test_r3_minimum_*`).
+* Die Rashomon-Messung hat **eine** Gitterdefinition und 18 Historien; die Zahlen sind Spannen über Historien, nie Punktzahlen (das Minimum der Rangkorrelation über alle Paare sinkt bei ε = 10 und 15 % mit mehr Historien, von 0,49 bei den ersten neun auf 0,31 bzw. 0,20 bei allen 18; bei 5 % bleibt es 0,60; die Zahlen stammen aus der Planung und sind hier bei 5, 10 und 15 % nachgerechnet, `test_r3_minimum_*`).
 * **Verdikt-Schwellen** sind Festlegungen der Demo ohne statistische Herleitung und bestimmen nur die Farbe eines Verdikts: Warnung, wenn die Rangkorrelation zwischen Klassen im Mittel unter 0,9 liegt (Experiment 1), der Jaccard-Wert im Mittel unter 0,8, die Rangkorrelation der Datenwerte unter 0,7 (Erfolg erst ab 0,9); ein Vorsprung vor dem Residuum zählt erst über zwei Standardfehler (`tests/test_verdicts.py`). Keine Zahl der Befunde hängt an ihnen.
 * **Datenwert ohne Zusage:** Der Abschnitt ist ein Tab; ob er nach dem Bau reicht, entscheidet der Betreiber. Gemessen für dieses Vehikel, 8 bis 30 Trainingspunkte, diese Modelle; **keine Aussage über Datenauswahl im Betrieb**. Mit nur 8 Punkten sind einige Modelle schlechter als die Prognose „Mittel der Trainingswerte“ (Plan: 1-NN in 95 % der Trainingsmengen; hier nicht neu gezählt).
 * Zahlen gemessen unter Windows, Python 3.14, scikit-learn 1.9. Die eingefrorenen Dateien werden auf jeder Plattform gleich gelesen; die Neurechnung ist im Test ein Band (Boosting, Random Forest, linear 1e-6, Netz 1e-2). **Linux-Lauf** (Docker, Python 3.12, frische Installation) am 2026-11-20: grün; das Netz weicht dort bis 4,5e-3 ab (Windows unter 3e-3), darum das weitere Band.
-* Die **Einordnung** zu Boosting-Reihenfolge und Zwillingen zitiert Zahlen der Planung (Quelle arXiv 2603.22346, nur Zusammenfassung gelesen, unbegutachtet; das Abstract nennt diese Zahlen nicht, ihre Herkunft ist nicht belegt), in dieser Demo **nicht nachgerechnet**: bei einem Zwilling als exakter Kopie des Vorlaufs kreuzt der Anteil des Zwillings die 0,5-Marke, wenn man die Spalte vorn statt hinten setzt, bei Boosting in 44 % der 32 Modelle, und die Mittelung über vier Modell-Zufalls-Seeds senkt die Streuung über Historien von 0,12 auf 0,03; bei einem verrauschten Zwilling ändern die Reihenfolge 0,02 und die Mittelung nichts (0,13 gegen 0,14). Die Aufteilung auf Zwillinge gehört nicht hierher.
+* Die **Einordnung** zu Boosting-Reihenfolge und Zwillingen zitiert eigene Zahlen der Planung (8 Historien × 4 Modell-Zufalls-Seeds, 32 Modelle), in dieser Demo **nicht nachgerechnet**; Anlass ist arXiv 2603.22346 (First-Mover-Bias beim Boosting, unbegutachtet), aus dem die Zahlen nicht stammen: bei einem Zwilling als exakter Kopie des Vorlaufs kreuzt der Anteil des Zwillings die 0,5-Marke, wenn man die Spalte vorn statt hinten setzt, bei Boosting in 44 % der 32 Modelle, und die Mittelung über vier Modell-Zufalls-Seeds senkt die Streuung über Historien (Zwilling hinten) von 0,12 auf 0,03; bei einem verrauschten Zwilling ändern die Reihenfolge 0,02 und die Mittelung nichts (0,13 gegen 0,14). Die Aufteilung auf Zwillinge gehört nicht hierher.
 * Kein Intervall, keine Konfidenzaussage; Menschenstudien sind nicht Gegenstand.
 
 ## Verifikation
@@ -130,19 +129,19 @@ Ausführlicher:
 
 ## Quellen
 
-Stufe W = im Volltext gelesen; A = nur Zusammenfassung bzw. Posterseite; Preprints aus 2026 sind unbegutachtet.
+Die Angaben zu den Quellen sind an frei zugänglichen Fassungen der Arbeiten geprüft, mit Ausnahme von Breiman (2001), der nach Fisher u. a. und Dong/Rudin zitiert wird. Die beiden arXiv-Arbeiten 2603.15821 und 2603.22346 sind unbegutachtet.
 
-| Quelle | Stufe | Verwendung |
-|---|---|---|
-| Breiman (2001), „Statistical Modeling: The Two Cultures“, Statistical Science 16(3) | W | Rashomon-Effekt; C(30, 5) = 142 506 nachgerechnet |
-| Fisher, Rudin, Dominici (2019), JMLR | A | Model Class Reliance: Spanne der Wichtigkeit über gut passende Modelle |
-| Dong, Rudin (2020) | A | Variable Importance Clouds |
-| Ghorbani, Zou (2019), Data Shapley | A | Datenwert als Shapley-Wert über Trainingspunkte; „niedrig bewertete Punkte seien oft Ausreißer oder verfälscht“ ist eine Behauptung der Autoren, hier an einem kleinen erfundenen Fall nachgerechnet, nicht widerlegt |
-| arXiv 2603.15821 (2026), unbegutachtet | A | Hypothesenklasse bestimmt die Erklärung (nur Zusammenfassung); hier nachgerechnet, **nicht als Bestätigung** |
-| arXiv 2603.22346 (2026), unbegutachtet | A | First-Mover-Bias bei Boosting; das Abstract nennt die zitierten Zahlen nicht, Herkunft nicht belegt, Einordnung ohne Nachrechnen |
-| Hwang u. a. (2026), NeurIPS-2026-Poster | A (Posterseite) | L2-Abstand verdeckt Umordnungen: beim Datenwert stimmen beide Maße überein (anderes Objekt, kein Beleg für die Quelle) |
+| Quelle | Verwendung |
+|---|---|
+| Breiman (2001), „Statistical Modeling: The Two Cultures“, Statistical Science 16(3) | Rashomon-Effekt (zitiert nach Fisher u. a.; selbst nicht gelesen) |
+| Fisher, Rudin, Dominici (2019), JMLR 20 | Model Class Reliance: Spanne der Wichtigkeit über gut passende Modelle (Rashomon-Menge dort mit additiver Schwelle gegenüber einem Referenzmodell) |
+| Dong, Rudin (2020), arXiv:1901.03209 | Variable Importance Clouds; Rashomon-Menge mit relativer Schwelle (Definition 2.1) |
+| Ghorbani, Zou (2019), Data Shapley, ICML (PMLR 97) | Datenwert als Shapley-Wert über Trainingspunkte; dass Punkte mit niedrigem Wert Ausreißer und verfälschte Daten erfassen, ist ein Befund der Autoren, hier an einem kleinen erfundenen Fall nachgerechnet, nicht widerlegt |
+| arXiv 2603.15821 (2026), unbegutachtet | Klassifikation: bei Modellen mit gleichen Vorhersagen stimmen die SHAP-Beiträge innerhalb einer Klasse stärker überein als zwischen Klassen; hier auf anderem Vehikel gemessen (Regression, gleich gute statt vorhersagegleiche Modelle), **keine Bestätigung der Quelle** |
+| arXiv 2603.22346 (2026), unbegutachtet | First-Mover-Bias beim Boosting: bei korrelierten Merkmalen sammelt sich Wichtigkeit auf einem davon; Anlass der Einordnung, deren Zahlen aus der eigenen Planung stammen |
+| Hwang u. a. (2026), „Explanation Multiplicity in SHAP“, NeurIPS 2026 (Track Evaluations and Datasets), arXiv:2601.12654 | Der L2-Abstand kann Instabilität unterschätzen, die rangbasierte Maße zeigen; beim Datenwert stimmen beide Maße hier überein (anderes Objekt, kein Beleg gegen die Quelle) |
 
-**Keine Neuheitsaussage:** Rashomon-Mengen, Datenwert und Boosting-Reihenfolge sind Forschung (Vorbilder: Fisher u. a., Ghorbani/Zou, Hooker); neu ist nur die nachrechenbare Vorführung mit Zähleinheit, Orakel gegen Aufzählung und bekannter Wahrheit.
+**Keine Neuheitsaussage:** Rashomon-Mengen, Datenwert und Boosting-Reihenfolge sind Forschung (Vorbilder: Fisher u. a., Ghorbani/Zou); neu ist nur die nachrechenbare Vorführung mit Zähleinheit, Orakel gegen Aufzählung und bekannter Wahrheit.
 
 ## Lokal ausführen
 

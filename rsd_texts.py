@@ -3,7 +3,7 @@
 TITEL = "Gleich gut, andere Antwort? Rashomon-Menge und der Wert eines Trainingspunkts"
 
 EINLEITUNG = """
-Viele Modelle sind auf denselben Daten **gleich gut**, und ihre Erklärungen stimmen nur zum Teil überein: im Mittel ähnlich, bei einzelnen Paaren deutlich verschieden. Die **Rashomon-Menge** (Breiman 2001; Fisher, Rudin, Dominici 2019) ist die Menge der Modelle eines festen Gitters, deren Fehler höchstens um eine **Toleranz** über dem des besten liegt. Diese Demo misst sie auf einem **erfundenen** Vehikel (Container-Verweilzeit, die wahre Funktion μ ist bekannt) an 18 Historien mit je 60 Modellen in vier Klassen: Wie groß ist die Menge, geben ihre Modelle dieselbe Wichtigkeit, liegt der Unterschied an der Klasse, und wie sicher ist die Menge selbst?
+Viele Modelle sind auf denselben Daten **gleich gut**, und ihre Erklärungen stimmen nur zum Teil überein: im Mittel ähnlich, bei einzelnen Paaren deutlich verschieden. Die **Rashomon-Menge** (nach Fisher, Rudin, Dominici 2019 und Dong, Rudin 2020; der Name geht auf Breimans Rashomon-Effekt zurück) ist die Menge der Modelle eines festen Gitters, deren Fehler höchstens um eine **Toleranz** über dem des besten liegt. Diese Demo misst sie auf einem **erfundenen** Vehikel (Container-Verweilzeit, die wahre Funktion μ ist bekannt) an 18 Historien mit je 60 Modellen in vier Klassen: Wie groß ist die Menge, geben ihre Modelle dieselbe Wichtigkeit, liegt der Unterschied an der Klasse, und wie sicher ist die Menge selbst?
 
 Ein eigener Abschnitt **🧪 Datenwert** (ohne Zusage für den Betrieb) stellt dieselbe Frage auf der Datenachse: **Welcher Trainingspunkt nützt, und wie verlässlich ist diese Zahl?** Weiter unten: zwei Experimente (🔬), der Abschnitt **🚧 Wo die Annahmen enden** und der Expander **📐 Mathematische Formulierung**. Wer die Messung zuerst ohne Fachbegriffe verstehen will, öffnet „💬 In einfachen Worten“; wie sie funktioniert, steht im Expander „So funktioniert die Messung“.
 """
@@ -32,9 +32,9 @@ GRENZEN = """
 TAB_SATZ = "Gemessen für dieses Vehikel, 8 bis 30 Trainingspunkte und diese Modelle; keine Aussage über Datenauswahl im Betrieb."
 
 REIHENFOLGE_ZEILE = (
-    "Einordnung statt Experiment (Messung der Planung, in dieser Demo **nicht nachgerechnet**; Quelle arXiv 2603.22346, nur Zusammenfassung gelesen, unbegutachtet; das Abstract nennt diese Zahlen nicht, ihre Herkunft ist nicht belegt): "
+    "Einordnung statt Experiment (eigene Messung der Planung, in dieser Demo **nicht nachgerechnet**; Anlass ist arXiv 2603.22346 zum First-Mover-Bias beim Boosting, unbegutachtet): "
     "Bei einem Zwilling, der eine exakte Kopie des Vorlaufs ist, kreuzt der Anteil des Zwillings die 0,5-Marke, wenn man die Spalte vorn statt hinten setzt, bei Boosting in 44 % der 32 Modelle; die Mittelung "
-    "über vier Modell-Zufalls-Seeds senkt die Streuung über Historien von 0,12 auf 0,03. Bei einem verrauschten Zwilling ändert die Reihenfolge bei Boosting ohne Subsampling nichts (0,02) und die Mittelung nichts "
+    "über vier Modell-Zufalls-Seeds senkt die Streuung über Historien (Zwilling hinten) von 0,12 auf 0,03. Bei einem verrauschten Zwilling ändert die Reihenfolge bei Boosting ohne Subsampling nichts (0,02) und die Mittelung nichts "
     "(0,13 gegen 0,14). Die Aufteilung auf Zwillinge selbst gehört nicht in diese Demo."
 )
 
@@ -65,5 +65,5 @@ Der Schätzer zieht $K$ Reihenfolgen $\pi_k$ und mittelt die Zuwächse: $\hat\va
 
 Der Formelblock beschreibt die Messgrößen vollständig; die Modelle des Gitters sind beliebige trainierte Modelle und kein Teil der Formeln.
 
-**Literatur.** Breiman (2001), *Statistical Modeling: The Two Cultures*, Statistical Science 16(3) (gelesen; Rashomon-Effekt). Fisher, Rudin, Dominici (2019), JMLR (arXiv-Fassung, nur Zusammenfassung; Model Class Reliance). Ghorbani, Zou (2019), *Data Shapley* (nur Zusammenfassung). Dong, Rudin (2020), Variable Importance Clouds (nur Zusammenfassung). Hwang u. a. (2026), „Explanation Multiplicity“, NeurIPS-2026-Poster (Posterseite). Preprints aus 2026 sind unbegutachtet.
+**Literatur.** Breiman (2001), *Statistical Modeling: The Two Cultures*, Statistical Science 16(3) (Rashomon-Effekt, zitiert nach Fisher u. a.). Fisher, Rudin, Dominici (2019), JMLR 20 (Model Class Reliance; dort additive Schwelle). Dong, Rudin (2020), Variable Importance Clouds, arXiv:1901.03209 (relative Schwelle wie oben). Ghorbani, Zou (2019), *Data Shapley*, ICML. Hwang u. a. (2026), „Explanation Multiplicity in SHAP“, NeurIPS 2026.
 """

@@ -114,7 +114,7 @@ def test_r2_bestes_modell_nach_validierungsfehler_ist_nicht_immer_ein_netz(R_all
     assert klassen.count(2) == 14 and [i + 1 for i, k in enumerate(klassen) if k == 0] == [2, 9, 14, 17] and klassen.count(0) == 4 and set(klassen) == {0, 2}
 
 
-def test_r3_minimum_der_rangkorrelation_sinkt_mit_mehr_historien_nur_bei_10_prozent(R_alle):
+def test_r3_minimum_der_rangkorrelation_sinkt_mit_mehr_historien_bei_10_und_15_prozent(R_alle):
     """Kleinster Wert über alle Paare (gleiche und verschiedene Klassen), erste neun Historien gegen alle 18: bei 10 % 0,49 gegen 0,31, bei 5 % bleibt es 0,60, bei 15 % 0,49 gegen 0,20."""
     def minimum(rs, eps):
         z = RA.zusammenfassung(rs, eps)

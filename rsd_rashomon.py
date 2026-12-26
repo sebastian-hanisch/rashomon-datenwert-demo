@@ -1,4 +1,4 @@
-"""Rashomon-Menge: die Modelle eines festen Gitters, deren Fehler höchstens um die relative Toleranz ε über dem des besten liegt (Fisher, Rudin, Dominici 2019; Dong, Rudin 2020).
+"""Rashomon-Menge: die Modelle eines festen Gitters, deren Fehler höchstens um die relative Toleranz ε über dem des besten liegt (relative Schwelle wie bei Dong, Rudin 2020; Fisher, Rudin, Dominici 2019 setzen eine additive an).
 
 Eingabe ist das eingefrorene Feld einer Historie R (60 Modelle, 17 Spalten): 0 Klasse (0 Boosting, 1 Random Forest, 2 Netz, 3 linear), 1 MSE gegen y auf 3000 Testzeilen,
 2 MSE gegen μ, 3 MSE gegen y auf 300 Validierungszeilen, 4 bis 9 Shapley-Wichtigkeit (Mittel von |Beitrag| über 30 Zeilen, Hintergrund 25 Trainingszeilen, interventional),
